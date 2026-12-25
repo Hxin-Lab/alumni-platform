@@ -1,0 +1,5 @@
+<script setup>
+import {ref,onMounted} from 'vue';import QRCode from 'qrcode';import {api,perform} from '../api'
+const card=ref(null),qr=ref('')
+async function load(){await perform(async()=>{card.value=await api('/portal/card');qr.value=await QRCode.toDataURL(card.value.credential,{width:160,margin:1})})}onMounted(load)
+</script><template><div class="narrow"><h1>我的电子校友卡</h1><section v-if="card" class="alumni-card" :style="{background:card.background}"><span>重庆文理学院</span><h2>{{card.title}}</h2><strong>{{card.chinese_name}}</strong><p>{{card.ycyw_schools_attended}}</p><p>学号 {{card.alumni_id}}</p><p>卡号 {{card.card_no}}</p><img :src="qr" alt="动态身份凭证"/><small>身份二维码有效期一分钟</small></section><el-button @click="load">刷新身份二维码</el-button><p class="muted">校友卡用于展示认证身份。校内门禁等服务需由学校开通对应接口。</p></div></template>

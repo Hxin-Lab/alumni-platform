@@ -1,0 +1,13 @@
+<view class="campus-home">
+<view class="campus-banner"><image class="campus-picture" src="/assets/campus-illustration.png" mode="aspectFill"/><view class="banner-shade"></view><view class="banner-copy"><view>重庆文理学院</view><text>校友服务平台</text></view><view class="banner-wave"></view></view>
+<view class="school-brand"><view class="brand-mark">文理</view><view><view class="brand-name">重庆文理学院校友服务平台</view><view class="brand-sub">凝聚校友力量　共赴美好未来</view></view></view>
+<view class="home-body"><view class="quick-ribbon"><view wx:for="{{shortcuts}}" wx:key="key" data-module="{{item.key}}" bindtap="open"><image src="/assets/icons/{{item.icon}}.png"/><text>{{item.name}}</text></view></view>
+<view class="identity-tip" bindtap="verify"><image src="/assets/icons/card.png"/><view><view>{{verified?'欢迎回来，'+user.display_name:'欢迎加入文理校友大家庭'}}</view><text>{{verified?'校友身份已认证，点击查看':'学号认证后，开启校友专属服务'}}</text></view><text class="tip-action">{{verified?'已认证':'去认证'}} ›</text></view>
+<view class="section-title"><view><text class="title-line"></text>新闻中心<text class="section-en">NEWS</text></view><text data-module="news" bindtap="open">更多 ›</text></view>
+<view wx:if="{{!news.length}}" class="section-empty">校园新闻正在更新中</view>
+<view wx:for="{{news}}" wx:key="id" class="news-item" data-module="news" data-id="{{item.id}}" bindtap="detail"><view class="news-cover"><image src="/assets/campus-illustration.png" mode="aspectFill"/><text>{{item.category||'文理资讯'}}</text></view><view class="news-copy"><view>{{item.title}}</view><text>{{item.created_at}}</text></view></view>
+<view class="section-title"><view><text class="title-line"></text>校友活动<text class="section-en">EVENTS</text></view><text data-module="events" bindtap="open">更多 ›</text></view>
+<view wx:for="{{activities}}" wx:key="uuid" class="event-row" data-module="events" data-id="{{item.uuid}}" bindtap="detail"><view class="event-date"><text>{{item.activity_date}}</text><view>校友活动</view></view><view class="event-copy"><view>{{item.name}}</view><text>{{item.venue}}</text></view><text class="event-arrow">›</text></view>
+<view class="section-title"><view><text class="title-line"></text>校友组织<text class="section-en">ASSOCIATIONS</text></view><text data-module="associations" bindtap="open">更多 ›</text></view>
+<view wx:for="{{chapters}}" wx:key="tag_id" class="org-row" data-module="associations" data-id="{{item.tag_id}}" bindtap="detail"><image src="/assets/icons/organization.png"/><view>{{item.name}}</view><text>{{item.total}} 位成员　›</text></view>
+</view><bottom-nav active="home"/></view>

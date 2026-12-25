@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/login/index",
+    "pages/verify/index",
+    "pages/list/index",
+    "pages/detail/index",
+    "pages/form/index",
+    "pages/profile/index",
+    "pages/card/index",
+    "pages/services/index",
+    "pages/account/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "重庆文理学院校友服务",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f6fa",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

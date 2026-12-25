@@ -1,0 +1,8 @@
+package com.alumni.back.portal;
+import java.util.*;import java.nio.charset.StandardCharsets;import javax.crypto.Mac;import javax.crypto.spec.SecretKeySpec;import java.security.MessageDigest;import org.springframework.web.server.ResponseStatusException;import org.springframework.http.HttpStatus;
+public final class CardCredential{
+ private static final byte[] KEY=new byte[32];static{new java.security.SecureRandom().nextBytes(KEY);}
+ private static byte[] signature(String payload)throws Exception{Mac m=Mac.getInstance("HmacSHA256");m.init(new SecretKeySpec(KEY,"HmacSHA256"));return m.doFinal(payload.getBytes(StandardCharsets.UTF_8));}
+ public static String issue(Object alumniId){try{String p=Base64.getUrlEncoder().withoutPadding().encodeToString((alumniId+"|"+(System.currentTimeMillis()/1000+60)).getBytes(StandardCharsets.UTF_8));return p+"."+Base64.getUrlEncoder().withoutPadding().encodeToString(signature(p));}catch(Exception e){throw new IllegalStateException(e);}}
+ public static String verify(String token){try{String[] parts=token.split("\\.");if(parts.length!=2||!MessageDigest.isEqual(signature(parts[0]),Base64.getUrlDecoder().decode(parts[1])))throw new IllegalArgumentException();String payload=new String(Base64.getUrlDecoder().decode(parts[0]),StandardCharsets.UTF_8);int cut=payload.lastIndexOf('|');long expiry=Long.parseLong(payload.substring(cut+1)),now=System.currentTimeMillis()/1000;if(expiry<now||expiry>now+65)throw new IllegalArgumentException();return payload.substring(0,cut);}catch(Exception e){throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"身份二维码无效或已过期，请刷新");}}
+}

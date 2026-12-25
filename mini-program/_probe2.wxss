@@ -1,0 +1,17 @@
+.badge{display:inline-block;padding:4rpx 14rpx;background:#edf3ff;color:#386fbf;border-radius:8rpx;font-size:22rpx;margin-top:10rpx}
+.label{display:block;margin:24rpx 0 12rpx;color:#65748a;font-size:26rpx}
+input,textarea,.picker{box-sizing:border-box;background:#f7f9fc;border:1rpx solid #e5ebf4;border-radius:12rpx;padding:22rpx;font-size:28rpx;width:100%;min-height:86rpx}
+textarea{height:220rpx;line-height:1.8}
+button{font-size:28rpx;border-radius:12rpx;margin-top:20rpx;background:#edf3fd;color:#2e67b9}
+button.primary{background:#246bd3;color:#fff}
+button.danger{color:#c54848;background:#fff2f2}
+button::after{border:0}
+.buttons{display:flex;flex-wrap:wrap;gap:16rpx}
+.buttons button{flex:1;min-width:160rpx}
+.pre{white-space:pre-wrap;line-height:1.9;word-break:break-all}
+.balance{font-size:64rpx;font-weight:600;color:#246bd3}
+.divider{height:1rpx;background:#edf0f6;margin:26rpx 0}
+.empty{text-align:center;color:#9aa5b4;padding:60rpx 0}
+.link{color:#246bd3}
+.avatar{width:110rpx;height:110rpx;border-radius:50%;background:#edf3ff}
+.small{font-size:23rpx}

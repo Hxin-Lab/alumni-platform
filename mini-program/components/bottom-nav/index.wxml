@@ -1,0 +1,1 @@
+<view class="bottom-space"></view><view class="bottom-nav"><view wx:for="{{items}}" wx:key="key" class="nav-item {{active===item.key?'active':''}} {{item.key==='home'?'center':''}}" data-key="{{item.key}}" bindtap="go"><view class="icon-wrap"><image class="nav-icon" src="/assets/icons/{{item.icon}}.png" /></view><text>{{item.name}}</text></view></view>
